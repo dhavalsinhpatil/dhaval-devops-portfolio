@@ -1,6 +1,7 @@
 import Background from "./components/Background";
 import { CursorGlow, Nav, Rail, Curtain } from "./components/Chrome";
 import NoticeBadge from "./components/NoticeBadge";
+import Watchers from "./components/Watchers";
 import Hero from "./components/Hero";
 import Manifesto from "./components/Manifesto";
 import Stats from "./components/Stats";
@@ -22,6 +23,7 @@ export default function Page() {
       <CursorGlow />
       <Rail />
       <NoticeBadge />
+      <Watchers />
       <Nav resume={PROFILE.resume} />
 
       <main>
