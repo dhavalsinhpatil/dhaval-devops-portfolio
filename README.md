@@ -1,10 +1,8 @@
-# dhaval-devops-portfolio
+# pratik-jadhav-portfolio
 
-Personal portfolio of **Dhavalsinh Dhanaji Patil** — DevOps Engineer (AWS · Azure · Kubernetes · Terraform · GitOps · CI/CD).
+Portfolio of **Pratik Jadhav** — Software Engineer II, frontend (React.js · Next.js · TypeScript · JavaScript).
 
-Built with [Next.js](https://nextjs.org/) (App Router) and deployed on [Vercel](https://vercel.com/).
-
-**Live:** https://dhavalsinh.vercel.app/
+Built with [Next.js](https://nextjs.org/) (App Router). All content comes from `app/data.js`, which mirrors the resume in `public/`.
 
 ## Local development
 
@@ -22,20 +20,18 @@ npm run build
 npm run start
 ```
 
-## Deploy to Vercel
+## Configuration
 
-1. Push this repo to GitHub.
-2. Import the repo at https://vercel.com/new.
-3. Framework preset is auto-detected as **Next.js** — no config needed.
-4. In **Project Settings → Domains**, the default domain is `dhavalsinh.vercel.app` (set the project name to `dhavalsinh`).
+Set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) so canonical URLs, the sitemap and structured data use the real address. It falls back to `http://localhost:3000`.
 
 ## Structure
 
 ```
 app/
-  layout.js      metadata, fonts, global styles
-  page.js        single-page portfolio (data + sections)
-  globals.css    dark DevOps theme
+  data.js        profile, experience, projects, skills, FAQ
+  layout.js      metadata, fonts
+  page.js        single-page layout
+  components/    sections, nav, skill search
 public/
-  Dhavalsinh_Patil_DevOps_Resume.pdf
+  Pratik_Jadhav_SWE_II_Resume.pdf
 ```

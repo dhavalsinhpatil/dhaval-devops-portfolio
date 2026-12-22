@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { LuSearch, LuX, LuCheck, LuArrowRight } from "react-icons/lu";
-import Stage from "./Stage";
+import Stage from "./Section";
 import { TechIcon } from "./techIcons";
 import {
   gmail,
@@ -52,41 +52,37 @@ export default function SkillSearch() {
   const miss = q.length >= 2 && hits.length === 0;
 
   const mail = gmail({
-    subject: `Can you ramp on ${q || "a tool"}?`,
-    body: `Hi Dhavalsinh,\n\nWe use ${q || "<tool>"} here. Can you pick it up?\n\n— `,
+    subject: `Question about ${q || "a tool"}`,
+    body: `Hi Pratik,\n\nWe use ${q || "<tool>"} here. Could we talk about it?\n\n— `,
   });
 
   return (
     <Stage
       id="skill-check"
-      index="03"
+      index="06"
       kicker="For recruiters"
       title="Check my skills"
       sub="Type a tool from your job description — see it matched instantly."
       narrow
     >
       <p className="ss-lead">
-        Green means it&apos;s in my production history, with where I used it. No match
-        means it&apos;s not on my list yet — and I&apos;ll tell you how fast I can ramp.
+        A match means it&apos;s on my resume, with where it appears. No match means it
+        isn&apos;t listed — ask me and I&apos;ll answer honestly.
       </p>
 
       <div className="ss-counter mono">
         <span>
-          <b>
-            <Count to={SKILL_COUNT} />
-          </b>{" "}
+          <span className="cnum"><Count to={SKILL_COUNT} /></span>{" "}
           tools indexed
         </span>
         <i />
         <span>
-          <b>
-            <Count to={CATEGORY_COUNT} />
-          </b>{" "}
+          <span className="cnum"><Count to={CATEGORY_COUNT} /></span>{" "}
           categories
         </span>
         <i />
         <span>
-          <b>2</b> clouds
+          <span className="cnum">4.4+</span> years
         </span>
       </div>
 
@@ -95,11 +91,12 @@ export default function SkillSearch() {
           <LuSearch className="ss-ico" size={17} aria-hidden />
           <input
             className="ss-input"
-            placeholder="Kubernetes, Terraform, Python, GitOps…"
+            placeholder="React, TypeScript, Redux, Jest…"
             value={value}
             onChange={(e) => setValue(e.target.value)}
             autoComplete="off"
             spellCheck="false"
+            suppressHydrationWarning
             aria-label="Search skills"
           />
           {value && (
@@ -140,7 +137,7 @@ export default function SkillSearch() {
               >
                 <div className="ss-status ok">
                   <LuCheck size={15} aria-hidden />
-                  <b>Yes — I&apos;ve used this in production.</b>{" "}
+                  <b>Yes — it&apos;s on my resume.</b>{" "}
                   {hits.length} match{hits.length > 1 ? "es" : ""}.
                 </div>
                 <ul className="ss-hits">
@@ -177,12 +174,11 @@ export default function SkillSearch() {
                   <b>Not on my list yet — “{q}”.</b>
                 </div>
                 <p>
-                  Give me <b>5 days</b> and I&apos;ll learn <b>{q}</b>, build something
-                  real with it, and show you the result. If it matters for the role, let
-                  me know and it goes to the top of my list.
+                  I haven&apos;t listed <b>{q}</b> on my resume. If it matters for the role,
+                  send me a note and we can talk about it.
                 </p>
                 <a className="btn primary" href={mail} target="_blank" rel="noreferrer">
-                  Ask me to learn {q} <LuArrowRight size={16} aria-hidden />
+                  Ask me about {q} <LuArrowRight size={16} aria-hidden />
                 </a>
               </motion.div>
             )}

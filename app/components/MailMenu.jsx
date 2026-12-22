@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { LuMail, LuCopy, LuCheck } from "react-icons/lu";
 import { EMAIL, gmail, outlook } from "../data";
 
@@ -51,16 +50,8 @@ export default function MailMenu({
         {icon && <LuMail size={15} aria-hidden />} {label}
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="mailmenu-pop"
-            role="menu"
-            initial={{ opacity: 0, y: 8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: 0.16 }}
-          >
+      {open && (
+          <div className="mailmenu-pop" role="menu">
             <a role="menuitem" href={gmail(args)} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
               Gmail
             </a>
@@ -78,9 +69,8 @@ export default function MailMenu({
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

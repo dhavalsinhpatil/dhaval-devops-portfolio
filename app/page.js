@@ -1,50 +1,60 @@
-import Background from "./components/Background";
-import { CursorGlow, Nav, Rail, Curtain } from "./components/Chrome";
-import NoticeBadge from "./components/NoticeBadge";
-import Watchers from "./components/Watchers";
+import { jsonLd } from "./jsonld";
+import { PROFILE, SITE } from "./data";
+import Nav from "./components/Nav";
+import { Below } from "./components/Lazy";
 import Hero from "./components/Hero";
-import Manifesto from "./components/Manifesto";
-import Stats from "./components/Stats";
-import TechStack from "./components/TechStack";
-import Marquee from "./components/Marquee";
-import Skills from "./components/Skills";
-import SkillSearch from "./components/SkillSearch";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Extras from "./components/Extras";
-import Contact from "./components/Contact";
-import { PROFILE } from "./data";
 
 export default function Page() {
   return (
     <>
-      <Curtain />
-      <Background />
-      <CursorGlow />
-      <Rail />
-      <NoticeBadge />
-      <Watchers />
-      <Nav resume={PROFILE.resume} />
-
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Nav />
       <main>
         <Hero />
-        <Manifesto />
-        <Stats />
-        <TechStack />
-        <Marquee />
-        <Skills />
-        <SkillSearch />
-        <Experience />
-        <Projects />
-        <Extras />
-        <Contact />
+        <Below />
       </main>
-
       <footer>
-        <div className="wrap">
-          <span>© {new Date().getFullYear()} Dhavalsinh Dhanaji Patil</span>
-          <span>Next.js · Framer Motion · Vercel</span>
-          <span>dhavalsinh.vercel.app</span>
+        <div className="wrap foot">
+          <nav className="foot-nav" aria-label="Footer">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#tech">Tech stack</a>
+            <a href="#work">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#skill-check">Skill check</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="/llms.txt">Profile (text)</a>
+            <a href={PROFILE.resume}>Resume PDF</a>
+          </nav>
+          <div className="share" aria-label="Share this profile">
+            <span>Share</span>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(SITE)}&text=${encodeURIComponent("Pratik Jadhav — Software Engineer II (React, Next.js, TypeScript)")}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              X
+            </a>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent("Pratik Jadhav — Frontend Engineer: " + SITE)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+          <span className="copy">© {new Date().getFullYear()} Pratik Jadhav</span>
         </div>
       </footer>
     </>
